@@ -71,7 +71,7 @@ Per ovviare alla limitata disponibilità dei dati dei benchmark ufficiali Ice Bo
 
 Il rendimento teorico lordo annuo del comparto è calcolato mediante la media ponderata dei vettori sopra elencati.
 
-### Analisi degli Scostamenti (2024-2025) e Factor Drop
+### Analisi degli scostamenti (2024-2025) e Factor Drop
 Il confronto nel biennio di operatività reale del comparto evidenzia un disallineamento temporale generato dalle dinamiche di gestione attiva, dalle tempistiche di pricing dei titoli e dai costi interni:
 * Anno 2024: Rendimento Teorico 4.04% vs Rendimento Reale Perseo Sirio 1.84% (Scostamento: +2.20%)
 * Anno 2025: Rendimento Teorico 1.15% vs Rendimento Reale Perseo Sirio 2.17% (Scostamento: -1.02%)
@@ -85,3 +85,8 @@ Questo valore non è un parametro arbitrario, ma rappresenta la somma algebrica 
 Questa correzione assicura la perfetta coerenza statistica della simulazione di lungo periodo, ancorando la performance sintetica passata ai risultati reali dimostrati dal fondo nel suo biennio di operatività.
 
 ## Generazione dei Profili Bilanciati ("Mix") e Rendimenti Medi di Scenario
+Una volta ottenute le serie storiche normalizzate e depurate dall'ottimismo da benchmark per i due comparti puri (Azionario e Obbligazionario), si è proceduto alla ricomposizione geometrica dei tre profili d'investimento misti previsti dal fondo.
+
+Calcolo dei rendimenti sintetici dei profili "mix"
+Per ogni anno della serie storica (dal 2013 al 2025), il rendimento di ciascun profilo bilanciato è stato calcolato applicando i pesi di allocazione definiti precedentemente. Questo approccio garantisce che i profili misti ereditino automaticamente la corretta capitalizzazione degli impatti fiscali, dei costi di gestione (TER) e delle frizioni di mercato precedentemente integrati nei comparti base.
+**Quindi è stata calcolata la media aritmetica dei rendimenti nel periodo 2013-2025 per tutte e 5 le opzioni di investimento. Questi tassi di rendimento medio rappresentano i parametri fondamentali di input del simulatore.** Essi verranno utilizzati all'interno dei vari scenari del progetto (es. scenari a 18 o 25 anni di anzianità di avvio) per calcolare la proiezione del montante finale della previdenza complementare e confrontarlo in modo equo e scientifico con la liquidazione del TFS.
