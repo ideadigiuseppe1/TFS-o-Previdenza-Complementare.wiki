@@ -110,3 +110,14 @@ Una volta ottenute le serie storiche normalizzate e depurate dall'ottimismo da b
 Calcolo dei rendimenti sintetici dei profili "mix"
 Per ogni anno della serie storica (dal 2013 al 2025), il rendimento di ciascun profilo bilanciato è stato calcolato applicando i pesi di allocazione definiti precedentemente. Questo approccio garantisce che i profili misti ereditino automaticamente la corretta capitalizzazione degli impatti fiscali, dei costi di gestione (TER) e delle frizioni di mercato precedentemente integrati nei comparti base.
 **Quindi è stata calcolata la media aritmetica dei rendimenti nel periodo 2013-2025 per tutte e 5 le opzioni di investimento. Questi tassi di rendimento medio rappresentano i parametri fondamentali di input del simulatore.** Essi verranno utilizzati all'interno dei vari scenari del progetto (es. scenari a 18 o 25 anni di anzianità di avvio) per calcolare la proiezione del montante finale della previdenza complementare e confrontarlo in modo equo e scientifico con la liquidazione del TFS.
+
+## La fase della rendita
+Quando un iscritto alla previdenza complementare richiede la trasformazione del montante in rendita, la compagnia assicuratrice calcola la rata annua applicando questa formula reale:
+rendita annua = montante_netto * (coefficiente_di_conversione / 1000)
+
+Per rendere il codice realistico vengono utilizzati 3 parametri standard di mercato estratti dal Fondo Perseo Sirio:
+1. **tasso annuo di capitalizzazione** (tasso tecnico): 0%. Il capitale residuo in fase di erogazione non genera rendimenti in base al comparto scelto dal lavoratore.
+2. La gestione separata: una volta che il lavoratore va in pensione, il capitale viene investito nella Gestione Separata UnipolSai "FONDICOLL". Dal 2015 al 2024 la gestione ha registrato un rendimento lordo medio del 3,38%, soggetto a una commissione annua di gestione dello 0,90%. Il rendimento netto sarebbe del 2,48%, ma per mantenere un approccio estremamente prudenziale di lungo periodo , nel codice utilizzeremo un tasso di rivalutazione netto della rendita pari al **2,00%**
+3.**Coefficienti di conversione e costi di caricamento**: i costi di caricamento amministrativi del fondo Perseo Sirio sono pari all'1,30% ma, nel prospetto informativo questi sono già inclusi implicitamente all'interno dei coefficienti di trasformazione:
+   - 61 anni: tasso di conversione annuo: **3,515255%**
+   - 66 anni: tasso di conversione annuo: **4,180925%**
