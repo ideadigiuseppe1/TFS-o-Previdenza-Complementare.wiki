@@ -7,12 +7,12 @@ I comparti Azionario e Obbligazionario di Perseo Sirio sono operativi dal 1° di
 
 ## Benchmark teorici
 
-### Comparto Azionario
+### Comparto azionario
 
 - 70% MSCI World 100% Hedged to EUR Net TR.
 - 30% MSCI World Net TR in euro.
 
-### Comparto Obbligazionario
+### Comparto obbligazionario
 
 - 35% ICE BofA Pan-Europe Government TR EUR hedged.
 - 25% ICE BofA US Treasury TR EUR hedged.
@@ -39,7 +39,7 @@ La rettifica non va presentata come una legge universale del mercato: è una sce
 
 Nel confronto disponibile, il comparto obbligazionario sintetico ha rendimento teorico del 4,04% nel 2024 e dell’1,15% nel 2025; il rendimento attribuito al fondo reale è rispettivamente 1,84% e 2,17%. La media teorica è circa 2,60%, quella reale circa 2,01%, con uno scostamento medio vicino a 0,59 punti percentuali. Il modello adotta quindi una rettifica sottrattiva prudenziale dello 0,60% annuo per la serie obbligazionaria ricostruita.
 
-Questa calibrazione su due sole osservazioni annuali è fragile: può essere influenzata da tempi di valorizzazione, composizione effettiva del portafoglio e differenze tra indici proxy e benchmark. Il valore dello 0,60% è pertanto un parametro del modello, non una misura certa e stabile dei costi effettivi del fondo.
+Questa calibrazione su due sole osservazioni annuali è un "dato fragile": può essere influenzata da tempi di valorizzazione, composizione effettiva del portafoglio e differenze tra indici proxy e benchmark. Il valore dello 0,60% è pertanto un parametro del modello, non una misura certa e stabile dei costi effettivi del fondo.
 
 Per il comparto Azionario il modello usa una rettifica prudenziale del 3,5% annuo. La documentazione finale dovrà indicare esattamente se tale rettifica è sottratta in punti percentuali o applicata come fattore moltiplicativo, e mostrare la derivazione quantitativa. Le due operazioni non sono equivalenti. Inoltre, se il *Factor Drop* comprende già costi o frizioni, questi non devono essere sottratti una seconda volta nel TER o in altri aggiustamenti.
 
