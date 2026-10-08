@@ -28,10 +28,10 @@ Il codice somma i redditi durante la carriera al TFS oppure, nel secondo caso, a
 
 | Scenario | Costo netto TFS stimato | Costo netto TFR + contributo datore stimato | Differenza tra TFS e l'ipotesi TFR + fondo|
 |---|---:|---:|---:|
-| 1 | € 170.907,49 | € 153.816,80 | −€ 17.090,69 |
-| 2 | € 206.972,90 | € 184.837,73 | −€ 22.135,17 |
-| 3 | € 128.008,51 | € 115.305,26 | −€ 12.703,25 |
-| 4 | € 157.803,47 | € 142.255,31 | −€ 15.548,16 |
+| 1 | € 170.907,49 | € 153.816,80 | € 17.090,69 |
+| 2 | € 206.972,90 | € 184.837,73 | € 22.135,17 |
+| 3 | € 128.008,51 | € 115.305,26 | € 12.703,25 |
+| 4 | € 157.803,47 | € 142.255,31 | € 15.548,16 |
 
 Questa tabella misura la differenza diretta tra i soldi che lo Stato versa per il dipendente e le tasse che incassa da lui. Non è un bilancio economico generale dello Stato: per semplicità, il modello non calcola tutte le altre tasse indirette, l'impatto dell'inflazione futura sui conti pubblici o le ricadute sull'economia nazionale, ma si concentra sul costo finanziario diretto di ogni singola posizione lavorativa.
 
