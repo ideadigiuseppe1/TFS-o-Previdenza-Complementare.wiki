@@ -102,9 +102,20 @@ $$F = 309{,}87 \times N$$
 
 $$\text{Imponibile}_{\text{TFS}} = \max(0, \text{TFS}_{\text{lordo}} - F)$$
 
+Il riferimento fiscale è l'art. 19, comma 2-bis, del D.P.R. 22 dicembre 1986, n. 917 (TUIR), che disciplina l'imponibilità delle indennità equipollenti e prevede una riduzione di 309,87 euro per ciascun anno preso a base di commisurazione, con l'esclusione dei periodi di anzianità convenzionale. L'importo di 309,87 euro corrisponde alla conversione in euro delle 600.000 lire indicate nella formulazione originaria della norma.
+Nel codice (script) la franchigia è applicata sottraendo l'intero importo annuo dal TFS lordo e moltiplicandolo per tutti gli anni simulati, inclusi quelli assegnati all'ausiliaria.
 
+## Tassazione adottata dal simulatore
+Dopo aver sottratto la franchigia, il codice calcola un reddito di riferimento:
 
+$$\text{Reddito}_{\text{rif}} = \frac{\text{Imponibile}_{\text{TFS}}}{N} \times 12$$
 
+Su questo importo applica la funzione di aliquota media IRPEF implementata nello script, basata sugli scaglioni assunti per il 2026; l'imposta risultante viene applicata all'intero imponibile TFS. In questo modo il modello produce un'aliquota effettiva media coerente con il proprio reddito di riferimento.
+
+Questo procedimento è una semplificazione fiscale. Non ricostruisce i redditi imponibili individuali dei cinque anni precedenti e non simula separatamente la riliquidazione da parte dell'amministrazione finanziaria.
+
+## Tempi di liquidazione
+Gli script calcolato il "tempo di pagamento" del TFS in linea con la norma del 2026, quindi con una, due o tre rate in funzione dell'importo lordo simulato, con tempi di 12, 24 e 36 mesi. La disciplina relativa ai termini di pagamento è stata modificata per specifiche cessazioni dal 2027.
 
 
 # Metodo TFR e previdenza complementare
