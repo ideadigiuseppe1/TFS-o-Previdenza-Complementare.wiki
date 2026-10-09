@@ -1,91 +1,86 @@
-Questo progetto nasce da una domanda molto semplice:
-_A parità di carriera lavorativa, sarebbe economicamente più conveniente per il lavoratore rimanere nel sistema TFS oppure disporre di un sistema TFR associato alla previdenza complementare?_
 
-La domanda, apparentemente semplice, richiede in realtà di mettere insieme aspetti previdenziali, retributivi, fiscali e finanziari. Il progetto cerca quindi di costruire un modello quantitativo che permetta di confrontare i due sistemi mantenendo il più possibile identiche le condizioni di partenza.
 
-L'obiettivo non è dimostrare a priori che una delle due alternative sia migliore. L'obiettivo è costruire un modello trasparente, modificabile e riproducibile, nel quale il risultato dipenda dalle ipotesi inserite.
+# Risultati della simulazione — i quattro scenari
 
-## Il problema
-Il trattamento di fine servizio (TFS) rappresenta una componente importante della remunerazione differita per il personale che rimane assoggettato al relativo regime.
+## Avvertenza sul perimetro
 
-**La previdenza complementare segue invece una logica differente.**
+I risultati seguenti sono gli output dei quattro script. Sono risultati \*\*condizionati dalle ipotesi del codice\*\*; non costituisce una certificazione o una previsione garantita. La quota in capitale è fissata al 50% nel momento in cui si va in pensione.
 
-In un ipotetico sistema basato su TFR + previdenza complementare, le somme destinate al TFR possono essere utilizzate per costruire progressivamente un capitale previdenziale, al quale possono aggiungersi i contributi del lavoratore e del datore di lavoro.
+## Indicatori principali
 
-La differenza fondamentale tra i due sistemi è quindi anche una differenza di meccanismo di accumulazione:
-* il TFS è determinato principalmente sulla base della retribuzione utile e dell'anzianità maturata (sistema in vigore al 2026);
-* il TFR viene accantonato progressivamente;
-* la previdenza complementare investe nel tempo il capitale accumulato;
-* il risultato finale dipende quindi anche dalla durata dell'investimento, dai rendimenti, dai costi e dalla fiscalità.
+|Scenario|Carriera simulata|Ultima RAL nominale|TFS lordo|TFS netto stimato|Montante fondo lordo|Montante netto modellato|50% capitale|Rendita iniziale annua|Rendita iniziale mensile|
+|-|-|-:|-:|-:|-:|-:|-:|-:|-:|
+|1|18–61 anni (43 anni)|€ 81.142,86|€ 240.750,86|€ 170.907,49|€ 408.190,69|€ 391.054,19|€ 195.527,10|€ 6.873,28|€ 572,77|
+|2|18–66 anni (48 anni)|€ 89.720,10|€ 297.152,96|€ 206.972,90|€ 497.975,89|€ 477.383,40|€ 238.691,70|€ 9.979,52|€ 831,63|
+|3|25–61 anni (36 anni)|€ 70.494,48|€ 175.108,28|€ 128.008,51|€ 260.788,44|€ 247.942,46|€ 123.971,23|€ 4.357,90|€ 363,16|
+|4|25–66 anni (41 anni)|€ 77.946,12|€ 220.509,59|€ 157.803,47|€ 327.389,31|€ 311.540,86|€ 155.770,43|€ 6.512,64|€ 542,72|
 
-Il progetto nasce dall'esigenza di quantificare questa differenza.
 
-## Una simulazione, non una previsione
-Il modello non cerca di prevedere quale sarà il rendimento effettivo dei mercati finanziari nei prossimi decenni.
-Allo stesso modo, non pretende di stabilire che la previdenza complementare sia universalmente più conveniente del TFS.
 
-Come detto, il modello risponde invece ad una domanda più circoscritta:
-_**Che cosa sarebbe accaduto, secondo determinate ipotesi** retributive, finanziarie e fiscali, **se la stessa carriera fosse stata svolta alternativamente nel regime TFS oppure nel regime TFR + previdenza complementare?**_
+## Confronto del totale modellato durante la vita
 
-Per questo motivo tutte le principali ipotesi vengono esplicitate e il codice Python utilizzato per le simulazioni viene reso disponibile nel repository.
+Il codice somma i flussi netti di reddito durante la carriera alla liquidazione TFS oppure, nel secondo caso, al capitale e alle rendite (calcolate) del fondo pensione. \*\*I valori reali sono espressi in euro di potere d’acquisto attuale mediante il tasso di sconto del 2% annuo adottato nel modello.\*\*
 
-In questo modo è possibile modificare i parametri e verificare come cambiano i risultati.
 
-## La struttura del progetto
-Il progetto ricostruisce una carriera lavorativa nella Guardia di Finanza e utilizza tale ricostruzione per confrontare due modalità di trattamento previdenziale di fine servizio: il Trattamento di Fine Servizio (TFS) e il Trattamento di Fine Rapporto (TFR) destinato alla previdenza complementare.
+|Scenario|Totale TFS nominale|Totale TFR + fondo nominale|Differenza nominale|Totale TFS reale|Totale TFR + fondo reale|Differenza reale|
+|-|-:|-:|-:|-:|-:|-:|
+|1|€ 1.573.266|€ 1.803.393|+€ 230.126,71|€ 951.588|€ 1.028.497|+€ 76.908,59|
+|2|€ 1.872.435|€ 2.139.188|+€ 266.752,45|€ 1.066.043|€ 1.150.413|+€ 84.370,33|
+|3|€ 1.197.549|€ 1.321.971|+€ 124.421,68|€ 788.487|€ 834.130|+€ 45.642,96|
+|4|€ 1.461.039|€ 1.610.266|+€ 149.227,10|€ 905.347|€ 957.782|+€ 52.434,30|
 
-Il modello è articolato in quattro scenari lavorativi, individuati combinando due possibili età di ingresso in carriera e due possibili età di pensionamento. La carriera di riferimento e le regole di calcolo sono mantenute, per quanto possibile, omogenee: cambiano le durate del servizio e, di conseguenza, i flussi retributivi e previdenziali maturati.
-Questi sono gli scenari:
-1. Età di ingresso: 18 - Età di pensionamento: 61 anni;
-2. Età di ingresso: 18 - Età di pensionamento: 66 anni;
-3. Età di ingresso: 25 - Età di pensionamento: 61 anni;
-4. Età di ingresso: 25 - Età di pensionamento: 66 anni.
 
-Nei casi di pensionamento a 66 anni, il modello considera anche il periodo di cinque anni di ausiliaria previsto dallo scenario. Le modalità con cui tale periodo incide sulla retribuzione e sul trattamento previdenziale sono specificate nelle sezioni metodologiche dedicate.
 
-I quattro scenari non rappresentano quattro carriere differenti per struttura, ma quattro applicazioni dello stesso impianto di calcolo a diverse combinazioni di età di ingresso e pensionamento. All'interno di ogni scenario vengono confrontati il risultato del percorso TFS e quello del percorso TFR più previdenza complementare.
+## Stima del costo netto per lo Stato nei vari scenari
 
-## Ricostruzione della carriera e della retribuzione
-### La carriera di riferimento
-Per rendere la simulazione concreta e basata su parametri retributivi identificabili, il progetto assume come riferimento una carriera nella Guardia di Finanza degli Ispettori (marescialli).
-**La scelta è motivata dalla disponibilità di informazioni** relative a gradi, anzianità, stipendio e componenti accessorie della retribuzione. L'obiettivo non è rappresentare indistintamente ogni carriera del comparto Difesa e Sicurezza, ma costruire un caso di studio documentabile, coerente e replicabile.
-La simulazione ricostruisce le tappe della carriera, i periodi di permanenza nei diversi gradi e i relativi cambiamenti retributivi sulla base dell'ordinamento assunto come riferimento, aggiornato al 2026.
+|Scenario|Costo netto TFS stimato|Costo netto TFR + contributo datore stimato|Differenza (TFR + fondo meno TFS)|
+|-|-:|-:|-:|
+|1|€ 170.907,49|€ 153.816,80|−€ 17.090,69|
+|2|€ 206.972,90|€ 184.837,73|−€ 22.135,17|
+|3|€ 128.008,51|€ 115.305,26|−€ 12.703,25|
+|4|€ 157.803,47|€ 142.255,31|−€ 15.548,16|
 
-### Due componenti della crescita retributiva
-La retribuzione non viene considerata costante nel tempo. Il modello tiene conto di due componenti distinte:
 
-1. Progressione di carriera: il passaggio da un grado al successivo modifica la retribuzione e le indennità (c.d. "assegno funzionale").
-2. Crescita retributiva nel tempo: a parità di posizione di riferimento, la retribuzione viene rivalutata utilizzando un incremento annuo del 2,03%.
 
-Il valore del 2,03% ( "[vds. "Rivalutazione stipendio.csv"](https://github.com/ideadigiuseppe1/TFS-o-Previdenza-Complementare/blob/main/dati/Rivalutazione%20stipendio.csv)") è assunto come parametro di crescita salariale stimato a partire dalla ricostruzione storica adottata nel progetto. Non costituisce una previsione certa dei futuri rinnovi contrattuali: è un'ipotesi necessaria per proiettare nel tempo la retribuzione e valutare come essa influenzi le prestazioni previdenziali.
+Questa tabella misura la differenza diretta tra i soldi che lo Stato versa per il dipendente e le tasse che incassa da lui. Non è un bilancio economico generale dello Stato: per semplicità, il modello non calcola tutte le altre tasse indirette, l'impatto dell'inflazione futura sui conti pubblici o le ricadute sull'economia nazionale, ma si concentra sul costo finanziario diretto di ogni singola posizione lavorativa.
 
-La retribuzione annua lorda (RAL) così ricostruita costituisce una delle variabili centrali del modello, perché influenza sia i flussi retributivi sia i versamenti e le prestazioni previdenziali.
 
-I criteri utilizzati per individuare la retribuzione, le indennità considerate e l'incremento annuo sono descritti nella pagina dedicata ai parametri retributivi.
 
-## Il TFR e la previdenza complementare
-Il modello attualmente implementato ricostruisce l'accumulo previdenziale di un lavoratore che destina il TFR alla previdenza complementare e versa l'1% del suo stipendio al fondo di previdenza complementare durante la carriera.
+## Lettura corretta dei risultati
 
-Il calcolo include:
-* la ricostruzione della retribuzione annua lorda lungo la carriera;
-* il calcolo del TFR maturato e destinato alla previdenza complementare, secondo le formule adottate;
-* il versamento di un contributo del lavoratore pari all'1% della RAL;
-* il contributo datoriale pari all'1% della RAL;
-* l'investimento delle somme accumulate secondo la _strategia Life-Cycle_ (viene spiegata nel dettaglio in seguito);
-* l'applicazione delle ipotesi di rendimento, costi e fiscalità;
-* la determinazione del montante al pensionamento;
-* la ripartizione ipotizzata del montante tra capitale e rendita periodica.
 
-Il contributo datoriale dell'1% è un'ipotesi adottata per costruire il caso di studio e non implica che il personale considerato disponga già di un fondo di categoria operativo che riconosca tale versamento.
 
-### La fase di pensionamento
-Al termine della carriera, il modello stima il montante accumulato e ipotizza che il 60% venga liquidato in capitale e il restante 40% venga convertito in una rendita periodica aggiuntiva alla pensione ordinaria.
+In tutti e quattro gli scenari analizzati, la chiave di lettura fondamentale risiede nei valori reali (ossia espressi in euro di oggi, depurati dall'inflazione). Da questa analisi emerge un quadro di reciproco vantaggio (win-win) tra il lavoratore e lo Stato:
 
-Il capitale e la rendita sono componenti differenti del risultato economico: il primo è una somma disponibile al momento del pensionamento, mentre la seconda consiste in pagamenti distribuiti nel tempo. Per questo motivo, il confronto tra le due componenti richiede di esplicitare le ipotesi relative alla durata della rendita e al valore attuale dei pagamenti futuri.
+* Per il lavoratore: in ciascuna simulazione, il percorso TFR + Fondo Pensione garantisce un capitale complessivo nettamente superiore rispetto al TFS tradizionale. Il militare incassa subito al pensionamento una somma "liquida" considerevole (il 50% di capitale) e ottiene in più un flusso costante di rendita mensile per tutta la vita integrativa.
 
-### Il confronto con il TFS
-Il TFS rappresenta il termine di confronto previdenziale che il progetto intende utilizzare per valutare i risultati del percorso TFR e previdenza complementare.
+* Per lo Stato (in qualità di datore di lavoro): a fronte di un beneficio maggiore per il dipendente, lo Stato ottiene contestualmente un risparmio netto di spesa per ogni posizione lavorativa rispetto all'onere del TFS.
 
-Tuttavia, il calcolo del TFS non fa parte dei risultati attualmente prodotti dal modello descritto in questa pagina. Per effettuare un confronto quantitativo completo sarà necessario definire e implementare separatamente il relativo procedimento di calcolo, documentando le regole normative, la base retributiva utile, gli anni di servizio, la tassazione e i tempi di liquidazione.
 
-Fino a quando tale parte non sarà implementata e verificata, i risultati del progetto dovranno essere interpretati come una simulazione del percorso TFR e previdenza complementare, non come una dimostrazione quantitativa della sua convenienza rispetto al TFS.
+
+Note: sebbene questo doppio vantaggio sia costante negli scenari ipotizzati, la portata effettiva del guadagno dipende dai presupposti fondamentali del modello:
+
+* il mantenimento dei rendimenti finanziari netti ipotizzati per il Fondo Pensione;
+
+* il versamento del contributo datoriale dell'1% della RAL;
+
+* il mantenimento dell'attuale tassazione agevolata sulla previdenza complementare (aliquota 9–15%);
+
+* la formula applicata per il calcolo del TFS e delle relative franchigie fiscali.
+
+
+
+## Limiti degli scenari
+
+
+
+- Vi è un aumento dello stipendio, pari al 2.03% annuo, già dal primo anno, periodo in cui il neo-militare è allievo e - nei fatti - potrebbe non ricevere una crescita salariale pari al tasso scelto.
+
+- Negli scenari con pensionamento a 66 anni, si ipotizza che il lavoratore mantenga la qualifica massima e che la retribuzione (RAL) continui a rivalutarsi costantemente del +2,03% all'anno. _Nella realtà, nel periodo di ausiliaria per il personale militare segue una disciplina amministrativa basata sul differenziale tra la pensione percepita e lo stipendio del pari grado in servizio. Il modello non applica questo algoritmo ma approssima la fase finale della carriera ipotizzando la prosecuzione lineare dello stipendio.
+
+- Gli script calcolano il TFS spettante, applicando la maggiorazione dei 6 scatti sul TFS (ex D.Lgs. 165/1997), la franchigia per anno di servizio e l'aliquota media di tassazione separata con formule standardizzate. \_Nella realtà l'importo esatto del TFS e la relativa tassazione separata dipendono dalla carriera effettiva, dalle singole voci accessorie della busta paga utili a pensione e dalle istruzioni operative dell'INPS applicabili al momento del collocamento a riposo.
+
+- Gli scenari utilizzano rendimenti medi per fascia d’età, secondo il modello "life-strategy". \_Nella realtà i mercati finanziari sono soggetti a fluttuazioni (volatilità), rischio di sequenza dei rendimenti (ossia l'eventualità che un crollo dei mercati si verifichi proprio a ridosso del pensionamento, riducendo il montante accumulato) o eventuali variazioni future dei costi di gestione del fondo.
+
+
+
